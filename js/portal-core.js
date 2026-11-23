@@ -5,7 +5,9 @@
     try {
       const url = new URL(value.trim());
       const host = url.hostname.toLowerCase().replace(/\.$/, '');
-      if (url.protocol !== 'https:' || url.username || url.password) return '';
+      // Explicitly approved international-sales demo; other HTTP entries stay blocked.
+      const internationalSales = url.href === 'http://61.111.253.202:49809/';
+      if ((url.protocol !== 'https:' && !internationalSales) || url.username || url.password) return '';
       // Entry configuration is public. Never route visitors to their own LAN.
       if (!host.includes('.') || /(?:^|\.)(localhost|local|internal|test|invalid)$/.test(host) || host.includes(':')) return '';
       if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) {

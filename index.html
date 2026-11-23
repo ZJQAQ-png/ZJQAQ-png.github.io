@@ -7,7 +7,7 @@
   <meta name="description" content="得邦 AI 门户 —— 面向照明制造企业的内部 AI 工作台，连接采购、研发、品保工作台，探索企业 AI 应用。" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/home.css" />
-  <link rel="stylesheet" href="css/portal.css?v=aa05c3f56104" />
+  <link rel="stylesheet" href="css/portal.css?v=881d3fc4140d" />
   <link rel="icon" href="logo.png" />
 </head>
 <body>
@@ -70,14 +70,22 @@
       </section>
 
       <section class="stats" aria-label="工作台概览">
-        <div class="stat"><div class="stat__body"><strong class="stat__num">03</strong><span class="stat__label">已有工作台</span></div></div>
+        <div class="stat"><div class="stat__body"><strong class="stat__num">04</strong><span class="stat__label">已有工作台</span></div></div>
         <div class="stat"><div class="stat__body"><strong class="stat__num" id="configured-count">00</strong><span class="stat__label">已配置公网入口</span></div></div>
-        <div class="stat"><div class="stat__body"><strong class="stat__num">05</strong><span class="stat__label">待开发模块</span></div></div>
+        <div class="stat"><div class="stat__body"><strong class="stat__num">04</strong><span class="stat__label">待开发模块</span></div></div>
         <div class="stat"><div class="stat__body"><strong class="stat__num stat__num--text">AI PORTAL</strong><span class="stat__label">一站式业务入口</span></div></div>
       </section>
       <section class="departments" id="departments" aria-labelledby="departments-title">
         <div class="section-head"><div><p class="section-eyebrow">YOUR WORKSPACE</p><h2 id="departments-title">选择你的工作台</h2></div><span class="section-note">连接专业，让协作更简单</span></div>
-        <p class="portal-notice" id="portal-notice">采购、研发、品保项目已具备本地应用，云端服务接入后即可从这里访问。</p>
+        <p class="portal-notice" id="portal-notice">采购、研发、品保工作台免登录体验；国际销售工作台需要账号和密码登录。</p>
+        <section class="sales-login" aria-labelledby="sales-login-title">
+          <div class="sales-login__intro"><h3 id="sales-login-title">国际销售 · 体验登录</h3><p>打开国际销售工作台后，请输入以下账号和密码。点击按钮即可复制。</p></div>
+          <div class="sales-login__fields">
+            <div class="sales-login__field"><span>账号</span><code id="sales-account">ai@tospo.com</code><button type="button" data-copy-target="sales-account">复制账号</button></div>
+            <div class="sales-login__field"><span>密码</span><code id="sales-password">7T54AooFOiDpMIc_AnxtSh_IgJnfiTuYI5cq</code><button type="button" data-copy-target="sales-password">复制密码</button></div>
+          </div>
+          <p id="sales-copy-status" class="sales-login__status" role="status" aria-live="polite"></p>
+        </section>
         <div class="dept-carousel" id="dept-carousel" role="region" aria-label="工作台轮播" aria-roledescription="轮播">
           <button class="carousel__nav carousel__nav--prev" type="button" aria-label="上一个工作台">‹</button>
           <div class="carousel3d" tabindex="0" aria-label="工作台卡片：点击后在新标签页打开；方向键切换" aria-describedby="carousel-help">
@@ -88,7 +96,7 @@
         </div>
         <div class="carousel-caption"><p id="carousel-help">点击卡片直接打开 · 箭头切换 · 手机左右滑动</p><p id="carousel-status" role="status" aria-live="polite"></p></div>
         <p id="search-empty" class="empty-state" hidden role="status">没有找到匹配的工作台，请换个关键词。</p>
-        <noscript><p class="portal-notice">请启用浏览器 JavaScript 查看工作台。当前三个工作台的云端服务尚待接入。</p></noscript>
+        <noscript><p class="portal-notice">请启用浏览器 JavaScript 查看工作台卡片和使用复制按钮；账号与密码也可手动选中复制。</p></noscript>
       </section>
       <!-- ============ 3D 照明场景 ============ -->
       <section class="scenes" id="scenes" aria-labelledby="scenes-title">
@@ -194,9 +202,9 @@
     <p>这个工作台正在准备云端运行环境，暂未开放公网体验。接入完成后，这张卡片将直接带你进入应用。</p>
     <form method="dialog"><button class="btn btn--primary">知道了</button></form>
   </dialog>
-  <script src="js/portal-config.js?v=8fe31b81ab36"></script>
-  <script src="js/portal-core.js?v=f4f44d8c54c6"></script>
+  <script src="js/portal-config.js?v=3cf84f05bcb4"></script>
+  <script src="js/portal-core.js?v=1f8a13cdb56b"></script>
   <script src="js/portal-carousel.js?v=e6cf0e618193"></script>
-  <script src="js/app.js?v=7398c944ce48"></script>
+  <script src="js/app.js?v=dff65b1d0345"></script>
 </body>
 </html>

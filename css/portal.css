@@ -14,6 +14,18 @@ html { scroll-padding-top: 100px; }
 .section-eyebrow { color: var(--blue-2); font-family: var(--mono); font-size: 10px; letter-spacing: 2.4px; margin-bottom: 6px; }
 .section-note { color: var(--text-mute); font-size: 12px; }
 .portal-notice { padding: 12px 16px; border: 1px solid #233655; border-radius: 10px; background: #0c192c; color: #abc2df; font-size: 13px; margin: 16px 0 22px; }
+.sales-login { margin: 0 0 22px; padding: 16px 18px; border: 1px solid #2b4767; border-radius: 12px; background: #0c192c; }
+.sales-login__intro h3 { font-size: 15px; color: #d7e9ff; }
+.sales-login__intro p { margin-top: 5px; color: #9fb4d1; font-size: 12px; }
+.sales-login__fields { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; margin-top: 12px; }
+.sales-login__field { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #13243b; font-size: 12px; }
+.sales-login__field > span { color: #9fb4d1; }
+.sales-login__field code { color: #e2efff; font-family: var(--mono); overflow-wrap: anywhere; user-select: text; }
+.sales-login__field button { padding: 7px 10px; border: 1px solid #365b80; border-radius: 6px; color: #b9e3ff; white-space: nowrap; background: #193653; }
+.sales-login__field button:hover { background: #244a70; }
+.sales-login__status { min-height: 18px; margin-top: 8px; color: #90d7ff; font-size: 12px; }
+@media(max-width:1000px) { .sales-login__fields { grid-template-columns: 1fr; } }
+@media(max-width:520px) { .sales-login { padding: 14px; } .sales-login__field { grid-template-columns: minmax(0,1fr) auto; } .sales-login__field > span { grid-column: 1 / -1; } }
 .carousel3d { min-width: 0; height: 420px; touch-action: pan-y; outline-offset: -4px; overflow: clip; }
 /* The empty z=0 ring must not intercept cards positioned behind it in 3D.
    Visible cards opt back in through the carousel's inline pointer-events. */

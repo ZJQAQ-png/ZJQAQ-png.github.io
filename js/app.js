@@ -105,7 +105,8 @@
       desc: '贯通文档、设计方案与项目阶段，让产品创新高效推进。', tags: ['研发文档', '方案设计', '项目协同'] },
     { key: 'quality', name: '品保工作台', color: '#22d3ee', icon: I.quality, available: true, url: config.quality,
       desc: '从测试方案到产品评审，汇集质量知识与人工确认流程。', tags: ['测试方案', '产品评审', '质量知识'] },
-    { key: 'sales', name: '销售工作台', color: '#60a5fa', icon: I.sales, desc: '客户洞察与商机跟进，连接市场和业务机会。' },
+    { key: 'sales', name: '国际销售工作台', color: '#60a5fa', icon: I.sales, available: true, url: config.sales,
+      desc: '连接国际市场与销售业务。进入后需登录，体验账号和密码可在主页复制。', tags: ['国际销售', '账号登录'] },
     { key: 'agent', name: 'AI Agent 中心', color: '#4ade80', icon: I.agent, desc: '智能体编排与提示词管理，构建专属 AI 助手。' },
     { key: 'data', name: '数据决策', color: '#ffb45c', icon: I.data, desc: '汇集经营数据，探索业务洞察与智能报表。' },
     { key: 'perm', name: '权限管理', color: '#f472b6', icon: I.perm, desc: '统一组织、角色与访问管理，支撑团队协作。' },
@@ -136,7 +137,30 @@
   const pending = states.filter(s => s.status === 'pending').length;
   document.getElementById('portal-notice').textContent = pending
     ? `采购、研发、品保项目已具备本地应用，${pending} 个工作台的云端服务尚待接入。`
-    : '三个工作台开放免登录体验，所有访客共享历史与基础数据。';
+    : '采购、研发、品保工作台开放免登录体验，共享历史与基础数据；国际销售工作台需要账号和密码登录。';
+  document.querySelectorAll('[data-copy-target]').forEach(button => {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      const field = document.getElementById(button.dataset.copyTarget);
+      const feedback = document.getElementById('sales-copy-status');
+      button.disabled = true;
+      try {
+        await navigator.clipboard.writeText(field.textContent);
+        button.textContent = '已复制';
+        feedback.textContent = `${label.replace('复制', '')}已复制，请在国际销售登录页粘贴。`;
+        window.setTimeout(() => { button.textContent = label; }, 2000);
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(field);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        feedback.textContent = '浏览器未允许自动复制，已选中文本，请手动复制后粘贴。';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
   const sidebar = document.getElementById('sidebar-modules');
   sidebar.innerHTML = DEPTS.map(d => `<a class="side-item" href="#dept-${d.key}" data-side-key="${d.key}" aria-label="${d.name}${d.available ? '' : '，待开发'}" title="${d.name}"><span class="side-item__icon" style="color:${d.color}">${d.icon}</span><span class="side-item__label">${d.name}</span>${d.available ? '' : '<span class="side-item__badge">待开发</span>'}</a>`).join('');
   const search = document.getElementById('global-search');
