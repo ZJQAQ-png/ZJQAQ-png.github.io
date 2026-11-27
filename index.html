@@ -7,7 +7,7 @@
   <meta name="description" content="得邦 AI 门户 —— 面向照明制造企业的内部 AI 工作台，连接采购、研发、品保工作台，探索企业 AI 应用。" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/home.css" />
-  <link rel="stylesheet" href="css/portal.css?v=881d3fc4140d" />
+  <link rel="stylesheet" href="css/portal.css?v=3c81a66758f1" />
   <link rel="icon" href="logo.png" />
 </head>
 <body>
@@ -30,7 +30,21 @@
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20 L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input type="text" id="global-search" placeholder="搜索工作台或功能…" aria-label="搜索工作台或功能" autocomplete="off" />
       </div>
-<span class="visitor-chip">公开体验版</span>
+      <div class="theme-picker" id="theme-picker">
+        <button type="button" class="theme-trigger" id="theme-toggle" aria-expanded="false" aria-controls="theme-panel">
+          <i aria-hidden="true"></i>主题颜色
+        </button>
+        <div class="theme-panel" id="theme-panel" role="group" aria-label="主题颜色" hidden>
+          <div class="theme-presets">
+            <button type="button" data-theme-color="#3fb6ff" style="--swatch:#3fb6ff" aria-pressed="true"><i aria-hidden="true"></i>海蓝</button>
+            <button type="button" data-theme-color="#39c5a0" style="--swatch:#39c5a0" aria-pressed="false"><i aria-hidden="true"></i>青绿</button>
+            <button type="button" data-theme-color="#ab8cf6" style="--swatch:#ab8cf6" aria-pressed="false"><i aria-hidden="true"></i>星紫</button>
+            <button type="button" data-theme-color="#e7aa56" style="--swatch:#e7aa56" aria-pressed="false"><i aria-hidden="true"></i>琥珀</button>
+          </div>
+          <label class="theme-custom">自定义颜色<input id="theme-custom" type="color" value="#3fb6ff" /></label>
+        </div>
+      </div>
+      <span class="visitor-chip">公开体验版</span>
     </div>
   </header>
 
@@ -94,7 +108,10 @@
           </div>
           <button class="carousel__nav carousel__nav--next" type="button" aria-label="下一个工作台">›</button>
         </div>
-        <div class="carousel-caption"><p id="carousel-help">点击卡片直接打开 · 箭头切换 · 手机左右滑动</p><p id="carousel-status" role="status" aria-live="polite"></p></div>
+        <div class="carousel-caption">
+          <div class="carousel-tools"><button type="button" id="carousel-playback" aria-controls="dept-grid" hidden>暂停滚动</button><p id="carousel-help">单击卡片打开工作台 · 方向键或左右滑动切换</p></div>
+          <p id="carousel-status" role="status" aria-live="off"></p>
+        </div>
         <p id="search-empty" class="empty-state" hidden role="status">没有找到匹配的工作台，请换个关键词。</p>
         <noscript><p class="portal-notice">请启用浏览器 JavaScript 查看工作台卡片和使用复制按钮；账号与密码也可手动选中复制。</p></noscript>
       </section>
@@ -204,7 +221,7 @@
   </dialog>
   <script src="js/portal-config.js?v=3cf84f05bcb4"></script>
   <script src="js/portal-core.js?v=1f8a13cdb56b"></script>
-  <script src="js/portal-carousel.js?v=e6cf0e618193"></script>
-  <script src="js/app.js?v=dff65b1d0345"></script>
+  <script src="js/portal-carousel.js?v=29a0fb9e02ca"></script>
+  <script src="js/app.js?v=7a2f3328fee3"></script>
 </body>
 </html>

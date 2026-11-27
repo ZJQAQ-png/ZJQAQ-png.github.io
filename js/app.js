@@ -133,6 +133,54 @@
   grid.querySelectorAll('[data-entry]').forEach(a => {
     a.href = states[DEPTS.findIndex(d => d.key === a.dataset.entry)].url;
   });
+
+  function initThemePicker() {
+    const picker = document.getElementById('theme-picker');
+    const toggle = document.getElementById('theme-toggle');
+    const panel = document.getElementById('theme-panel');
+    const custom = document.getElementById('theme-custom');
+    const presets = picker.querySelectorAll('[data-theme-color]');
+    const storageKey = 'portal.themeColor';
+
+    function applyColor(value) {
+      const color = /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : custom.defaultValue;
+      const root = document.documentElement;
+      root.style.setProperty('--theme-accent', color);
+      root.toggleAttribute('data-themed', color !== custom.defaultValue);
+      custom.value = color;
+      presets.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeColor === color)));
+    }
+    function saveColor(value) {
+      applyColor(value);
+      try { localStorage.setItem(storageKey, custom.value); } catch { /* Session-only color when storage is unavailable. */ }
+    }
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    let saved;
+    try { saved = localStorage.getItem(storageKey); } catch { /* The default also works with storage disabled. */ }
+    applyColor(saved);
+    presets.forEach(button => button.addEventListener('click', () => saveColor(button.dataset.themeColor)));
+    custom.addEventListener('input', () => applyColor(custom.value));
+    custom.addEventListener('change', () => saveColor(custom.value));
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    picker.addEventListener('focusout', event => {
+      if (event.relatedTarget && !picker.contains(event.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!panel.hidden && !picker.contains(event.target)) setOpen(false);
+    });
+  }
+  initThemePicker();
+
   document.getElementById('configured-count').textContent = String(states.filter(s => s.url).length).padStart(2, '0');
   const pending = states.filter(s => s.status === 'pending').length;
   document.getElementById('portal-notice').textContent = pending
@@ -175,7 +223,7 @@
       if (!card.hidden) matches++;
     });
     document.getElementById('search-empty').hidden = matches > 0;
-    carousel?.refresh();
+    carousel?.refresh(Boolean(query));
   }
   search.addEventListener('input', filter);
   sidebar.addEventListener('click', e => {
