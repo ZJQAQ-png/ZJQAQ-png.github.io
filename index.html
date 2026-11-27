@@ -7,7 +7,7 @@
   <meta name="description" content="得邦 AI 门户 —— 面向照明制造企业的内部 AI 工作台，连接采购、研发、品保工作台，探索企业 AI 应用。" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/home.css" />
-  <link rel="stylesheet" href="css/portal.css?v=3c81a66758f1" />
+  <link rel="stylesheet" href="css/portal.css?v=fef7e8526951" />
   <link rel="icon" href="logo.png" />
 </head>
 <body>
@@ -91,7 +91,7 @@
       </section>
       <section class="departments" id="departments" aria-labelledby="departments-title">
         <div class="section-head"><div><p class="section-eyebrow">YOUR WORKSPACE</p><h2 id="departments-title">选择你的工作台</h2></div><span class="section-note">连接专业，让协作更简单</span></div>
-        <p class="portal-notice" id="portal-notice">采购、研发、品保工作台免登录体验；国际销售工作台需要账号和密码登录。</p>
+        <p class="portal-notice" id="portal-notice">打开采购、研发或品保卡片时需要验证。国际销售在其工作台内登录。</p>
         <section class="sales-login" aria-labelledby="sales-login-title">
           <div class="sales-login__intro"><h3 id="sales-login-title">国际销售 · 体验登录</h3><p>打开国际销售工作台后，请输入以下账号和密码。点击按钮即可复制。</p></div>
           <div class="sales-login__fields">
@@ -219,9 +219,25 @@
     <p>这个工作台正在准备云端运行环境，暂未开放公网体验。接入完成后，这张卡片将直接带你进入应用。</p>
     <form method="dialog"><button class="btn btn--primary">知道了</button></form>
   </dialog>
+  <dialog id="workspace-access-dialog" class="entry-dialog workspace-access" aria-labelledby="workspace-access-title">
+    <form method="dialog"><button class="dialog-close" aria-label="关闭验证">✕</button></form>
+    <h2 id="workspace-access-title"></h2>
+    <form id="workspace-access-form" method="dialog">
+      <label for="workspace-access-account">账号</label>
+      <input id="workspace-access-account" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus />
+      <label for="workspace-access-password">密码</label>
+      <input id="workspace-access-password" type="password" autocomplete="current-password" required />
+      <p class="workspace-access__error" id="workspace-access-error" role="alert"></p>
+      <div class="workspace-access__actions">
+        <button type="button" class="btn btn--ghost" id="workspace-access-cancel">取消</button>
+        <button type="submit" class="btn btn--primary" id="workspace-access-submit">验证并打开</button>
+      </div>
+    </form>
+    <a class="btn btn--primary" id="workspace-access-open" target="_blank" rel="noopener noreferrer" hidden>验证通过，打开工作台</a>
+  </dialog>
   <script src="js/portal-config.js?v=3cf84f05bcb4"></script>
   <script src="js/portal-core.js?v=1f8a13cdb56b"></script>
   <script src="js/portal-carousel.js?v=29a0fb9e02ca"></script>
-  <script src="js/app.js?v=7a2f3328fee3"></script>
+  <script src="js/app.js?v=355f1b48d977"></script>
 </body>
 </html>

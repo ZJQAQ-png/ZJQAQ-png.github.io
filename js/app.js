@@ -114,25 +114,114 @@
   ];
   const grid = document.getElementById('dept-grid');
   const dialog = document.getElementById('entry-dialog');
+  const verifiedEntries = new Set(['procurement', 'research', 'quality']);
   let previousFocus;
   const states = DEPTS.map(d => window.PortalCore.entryState(d));
   grid.innerHTML = DEPTS.map((d, i) => {
     const state = states[i];
     const planned = state.status === 'planned';
     const tag = state.url ? 'a' : 'article';
-    const linkAttrs = state.url ? `data-entry="${d.key}" target="_blank" rel="noopener noreferrer"` : '';
+    const requiresAccess = state.url && verifiedEntries.has(d.key);
+    const linkAttrs = requiresAccess
+      ? `data-access="${d.key}" href="#workspace-access-dialog" role="button" aria-haspopup="dialog"`
+      : state.url ? `data-entry="${d.key}" target="_blank" rel="noopener noreferrer"` : '';
     return `<${tag} class="workspace-card ${planned ? 'workspace-card--planned' : ''}" id="dept-${d.key}" data-key="${d.key}" ${linkAttrs} tabindex="0" aria-label="${d.name}" style="--c:${d.color}">
       <span class="dept-card__corners" aria-hidden="true"></span>
       <div class="workspace-card__top"><span class="workspace-card__icon">${d.icon}</span><span class="workspace-badge">${planned ? '待开发' : state.url ? '入口已配置' : '已有项目 · 待接入'}</span></div>
       <h3>${d.name}</h3><p>${d.desc}</p>
       ${d.tags ? `<ul class="workspace-tags">${d.tags.map(t => `<li>${t}</li>`).join('')}</ul>` : '<div class="workspace-placeholder" aria-hidden="true">COMING SOON</div>'}
-      <div class="workspace-card__foot">${planned ? '<span>敬请期待</span><span aria-hidden="true">＋</span>' : state.url ? `<span class="workspace-entry-label"><span>打开工作台</span><span aria-hidden="true">↗</span></span>` : `<button type="button" data-pending="${d.key}">查看接入状态 <span aria-hidden="true">→</span></button>`}</div>
+      <div class="workspace-card__foot">${planned ? '<span>敬请期待</span><span aria-hidden="true">＋</span>' : state.url ? `<span class="workspace-entry-label"><span>${requiresAccess ? '验证后进入' : '打开工作台'}</span><span aria-hidden="true">↗</span></span>` : `<button type="button" data-pending="${d.key}">查看接入状态 <span aria-hidden="true">→</span></button>`}</div>
     </${tag}>`;
   }).join('');
   // Assign URLs as DOM properties, never as interpolated markup.
   grid.querySelectorAll('[data-entry]').forEach(a => {
     a.href = states[DEPTS.findIndex(d => d.key === a.dataset.entry)].url;
   });
+
+  function initWorkspaceAccess() {
+    const access = document.getElementById('workspace-access-dialog');
+    const title = document.getElementById('workspace-access-title');
+    const form = document.getElementById('workspace-access-form');
+    const account = document.getElementById('workspace-access-account');
+    const password = document.getElementById('workspace-access-password');
+    const error = document.getElementById('workspace-access-error');
+    const submit = document.getElementById('workspace-access-submit');
+    const fallback = document.getElementById('workspace-access-open');
+    const cancel = document.getElementById('workspace-access-cancel');
+    // This checks the shared portal entry code in the browser. The application URLs are public.
+    const credentialsDigest = '2bb030fdcbb3731c0bf3d08694ab401f98f81b62ae23171cfa99f7e02fa7a600';
+    let selection = null;
+
+    function openAccess(event) {
+      const card = event.target.closest('[data-access]');
+      if (!card) return;
+      event.preventDefault();
+      if (access.open) return;
+      resetForm();
+      const index = DEPTS.findIndex(dept => dept.key === card.dataset.access);
+      selection = { card, url: states[index].url };
+      title.textContent = '进入' + DEPTS[index].name;
+      access.showModal();
+    }
+
+    grid.addEventListener('click', openAccess);
+    grid.addEventListener('auxclick', event => { if (event.button === 1) openAccess(event); });
+    grid.addEventListener('keydown', event => {
+      if (event.key === ' ' && !event.repeat) openAccess(event);
+    });
+    cancel.addEventListener('click', () => access.close());
+    fallback.addEventListener('click', () => access.close());
+    function resetForm() {
+      form.reset();
+      form.hidden = false;
+      error.textContent = '';
+      submit.disabled = false;
+      fallback.hidden = true;
+      fallback.removeAttribute('href');
+    }
+    access.addEventListener('close', () => {
+      if (access.open) return;
+      selection?.card.focus({ preventScroll: true });
+      selection = null;
+      resetForm();
+    });
+    form.addEventListener('input', () => { error.textContent = ''; });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const current = selection;
+      if (!current || submit.disabled) return;
+      error.textContent = '';
+      submit.disabled = true;
+      try {
+        const input = new TextEncoder().encode(account.value.trim() + '\0' + password.value);
+        const bytes = new Uint8Array(await window.crypto.subtle.digest('SHA-256', input));
+        const digest = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+        if (!access.open || selection !== current) return;
+        if (digest !== credentialsDigest) {
+          error.textContent = '账号或密码不正确。';
+          password.select();
+          return;
+        }
+        const opened = window.open('', '_blank');
+        if (opened) {
+          opened.opener = null;
+          opened.location.replace(current.url);
+          access.close();
+        } else {
+          form.reset();
+          form.hidden = true;
+          fallback.href = current.url;
+          fallback.hidden = false;
+          fallback.focus();
+        }
+      } catch {
+        if (access.open && selection === current) error.textContent = '当前浏览器无法验证，请通过 HTTPS 门户重试。';
+      } finally {
+        if (selection === current) submit.disabled = false;
+      }
+    });
+  }
+  initWorkspaceAccess();
 
   function initThemePicker() {
     const picker = document.getElementById('theme-picker');
@@ -185,7 +274,7 @@
   const pending = states.filter(s => s.status === 'pending').length;
   document.getElementById('portal-notice').textContent = pending
     ? `采购、研发、品保项目已具备本地应用，${pending} 个工作台的云端服务尚待接入。`
-    : '采购、研发、品保工作台开放免登录体验，共享历史与基础数据；国际销售工作台需要账号和密码登录。';
+    : '打开采购、研发或品保卡片时需要验证。国际销售在其工作台内登录。';
   document.querySelectorAll('[data-copy-target]').forEach(button => {
     const label = button.textContent;
     button.addEventListener('click', async () => {
