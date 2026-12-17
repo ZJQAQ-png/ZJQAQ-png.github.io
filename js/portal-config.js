@@ -4,5 +4,5 @@ window.PORTAL_CONFIG = {
   procurement: 'https://procurement.43-161-251-29.sslip.io/',
   research: 'https://research.43-161-251-29.sslip.io/',
   quality: 'https://quality.43-161-251-29.sslip.io/',
-  sales: 'http://61.111.253.202:49809/'
+  sales: 'http://sales.cnb.qingcloud.js.cn:10189/'
 };

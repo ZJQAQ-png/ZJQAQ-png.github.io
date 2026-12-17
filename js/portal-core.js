@@ -6,7 +6,7 @@
       const url = new URL(value.trim());
       const host = url.hostname.toLowerCase().replace(/\.$/, '');
       // Explicitly approved international-sales demo; other HTTP entries stay blocked.
-      const internationalSales = url.href === 'http://61.111.253.202:49809/';
+      const internationalSales = url.href === 'http://sales.cnb.qingcloud.js.cn:10189/';
       if ((url.protocol !== 'https:' && !internationalSales) || url.username || url.password) return '';
       // Entry configuration is public. Never route visitors to their own LAN.
       if (!host.includes('.') || /(?:^|\.)(localhost|local|internal|test|invalid)$/.test(host) || host.includes(':')) return '';
